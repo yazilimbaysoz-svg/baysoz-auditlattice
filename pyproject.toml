@@ -1,0 +1,59 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# pyproject.toml — baysoz-auditlattice packaging and quality configuration.
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-auditlattice"
+version = "0.1.0"
+description = "Offline Kubernetes audit-policy coverage, shadowing and leakage oracle with SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "kubernetes",
+  "audit-policy",
+  "observability",
+  "sarif",
+  "security",
+  "ci-gate",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Monitoring",
+]
+dependencies = ["PyYAML>=6.0.2"]
+
+[project.scripts]
+baysoz-auditlattice = "baysoz_auditlattice.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-auditlattice"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-auditlattice/issues"
+Maintainer = "mailto:baysozlabs@proton.me"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_auditlattice"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

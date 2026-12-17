@@ -1,0 +1,18 @@
+# Baysöz Labs <baysozlabs@proton.me> — gitignore for baysoz-auditlattice
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.semgrep/
+dist/
+build/
+uv.lock
+.coverage
+htmlcov/
+*.sarif
+*.sarif.json
+.DS_Store
+Attribution: Baysöz Labs <baysozlabs@proton.me>
